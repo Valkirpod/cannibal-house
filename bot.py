@@ -1,0 +1,28 @@
+import os
+import discord
+from discord import app_commands
+from discord.ext import commands
+from dotenv import load_dotenv
+
+load_dotenv()
+GUILD = discord.Object(id=int(os.environ["GUILD_ID"]))
+
+class House(commands.Bot):
+    def __init__(self):
+        super().__init__(command_prefix="!", intents=discord.Intents.default())
+
+    async def setup_hook(self):
+        self.tree.copy_global_to(guild=GUILD)
+        await self.tree.sync(guild=GUILD)
+
+bot = House()
+
+@bot.event
+async def on_ready():
+    print(f"Logged in as {bot.user}")
+
+@bot.tree.command(name="ping", description="Is the house still standing?")
+async def ping(interaction: discord.Interaction):
+    await interaction.response.send_message("Still here. For now.")
+
+bot.run(os.environ["DISCORD_TOKEN"])
