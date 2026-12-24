@@ -12,8 +12,13 @@ class House(commands.Bot):
         super().__init__(command_prefix="!", intents=discord.Intents.default())
 
     async def setup_hook(self):
+        self.tree.clear_commands(guild=None)
+        await self.tree.sync()  # i think its still worth wiping so that new commands appear instantly
+
+        await self.load_extension("cogs.say")
         self.tree.copy_global_to(guild=GUILD)
-        await self.tree.sync(guild=GUILD)
+        synced = await self.tree.sync(guild=GUILD)
+        print("Synced:", [c.name for c in synced])
 
 bot = House()
 
