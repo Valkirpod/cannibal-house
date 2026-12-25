@@ -16,6 +16,7 @@ class House(commands.Bot):
         await self.tree.sync()  # i think its still worth wiping so that new commands appear instantly
 
         await self.load_extension("cogs.say")
+        await self.load_extension("cogs.characters")
         self.tree.copy_global_to(guild=GUILD)
         synced = await self.tree.sync(guild=GUILD)
         print("Synced:", [c.name for c in synced])
