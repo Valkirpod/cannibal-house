@@ -1,8 +1,19 @@
+import os
+import random
+
 import discord
 from discord import app_commands
 from discord.ext import commands
 
 import db
+
+ARRIVAL_LINES = [
+    "Someone is wandering outside the house.",
+    "Footsteps are heard out in the yard.",
+    "Someone is standing at the edge of the treeline, watching the windows.",
+    "There's knocking at the door.",
+]
+
 
 class Colony(commands.Cog):
     def __init__(self, bot: commands.Bot):
@@ -21,6 +32,16 @@ class Colony(commands.Cog):
         embed.add_field(name="Days survived", value=str(c["days_survived"]))
         embed.add_field(name="Survivors", value=str(survivors))
         await interaction.response.send_message(embed=embed, ephemeral=True)
+
+    @commands.Cog.listener()
+    async def on_arrival(self, user_id: int):
+        """Fired by /character. Posts an anonymous line in the colony channel."""
+        channel_id = os.environ.get("COLONY_CHANNEL_ID")
+        if not channel_id:
+            return
+        channel = self.bot.get_channel(int(channel_id))
+        if channel:
+            await channel.send(random.choice(ARRIVAL_LINES))
 
 
 async def setup(bot: commands.Bot):

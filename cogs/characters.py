@@ -20,6 +20,8 @@ class Characters(commands.Cog):
         )
         conn.commit()
         await interaction.response.send_message(f"You are now **{name}**.", ephemeral=True)
+        self.bot.dispatch("arrival", interaction.user.id)   # <- add this
+        await interaction.response.send_message(...)
 
     @app_commands.command(name="card", description="See your character card (only you can see it)")
     async def card(self, interaction: discord.Interaction):
