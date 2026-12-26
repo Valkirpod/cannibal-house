@@ -15,13 +15,13 @@ ARRIVAL_LINES = [
 ]
 
 
-class Colony(commands.Cog):
+class House(commands.Cog):
     def __init__(self, bot: commands.Bot):
         self.bot = bot
 
-    @app_commands.command(name="colony", description="See the state of the house")
-    async def colony(self, interaction: discord.Interaction):
-        c = db.get_colony()
+    @app_commands.command(name="house", description="See the state of the house")
+    async def house(self, interaction: discord.Interaction):
+        c = db.get_house()
         survivors = db.get_db().execute(
             "SELECT COUNT(*) FROM players WHERE name IS NOT NULL"
         ).fetchone()[0]
@@ -35,8 +35,8 @@ class Colony(commands.Cog):
 
     @commands.Cog.listener()
     async def on_arrival(self, user_id: int):
-        """Fired by /character. Posts an anonymous line in the colony channel."""
-        channel_id = os.environ.get("COLONY_CHANNEL_ID")
+        """Fired by /character. Posts an anonymous line in the house channel."""
+        channel_id = os.environ.get("HOUSE_CHANNEL_ID")
         if not channel_id:
             return
         channel = self.bot.get_channel(int(channel_id))
@@ -45,4 +45,4 @@ class Colony(commands.Cog):
 
 
 async def setup(bot: commands.Bot):
-    await bot.add_cog(Colony(bot))
+    await bot.add_cog(House(bot))

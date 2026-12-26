@@ -33,13 +33,13 @@ def init_db(conn: sqlite3.Connection) -> None:
             actions_left INTEGER NOT NULL DEFAULT 0
         );
         
-        CREATE TABLE IF NOT EXISTS colony (
+        CREATE TABLE IF NOT EXISTS house (
             id            INTEGER PRIMARY KEY CHECK (id = 1),
             food          INTEGER NOT NULL DEFAULT 10,
             barricade     INTEGER NOT NULL DEFAULT 10,
             days_survived INTEGER NOT NULL DEFAULT 0
         );
-        INSERT OR IGNORE INTO colony (id) VALUES (1);
+        INSERT OR IGNORE INTO house (id) VALUES (1);
     """)
     conn.commit()
 
@@ -82,7 +82,7 @@ def kill_character(user_id: int) -> None:
     db.commit()
 
 
-# --- Colony ----------------------------------------------------------------
+# --- House ----------------------------------------------------------------
 
-def get_colony() -> sqlite3.Row:
-    return get_db().execute("SELECT * FROM colony WHERE id = 1").fetchone()
+def get_house() -> sqlite3.Row:
+    return get_db().execute("SELECT * FROM house WHERE id = 1").fetchone()
