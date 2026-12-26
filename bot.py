@@ -7,7 +7,7 @@ from dotenv import load_dotenv
 load_dotenv()
 GUILD = discord.Object(id=int(os.environ["GUILD_ID"]))
 
-class House(commands.Bot):
+class HouseGame(commands.Bot):
     def __init__(self):
         super().__init__(command_prefix="!", intents=discord.Intents.default())
 
@@ -22,7 +22,7 @@ class House(commands.Bot):
         synced = await self.tree.sync(guild=GUILD)
         print("Synced:", [c.name for c in synced])
 
-bot = House()
+bot = HouseGame()
 
 @bot.event
 async def on_ready():

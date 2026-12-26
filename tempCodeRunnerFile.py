@@ -1,0 +1,1 @@
+        print("Synced:", [c.name for c in synced])
