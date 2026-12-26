@@ -74,11 +74,10 @@ def save_character(user_id: int, name: str, avatar_id: str) -> None:
 
 
 def kill_character(user_id: int) -> None:
-    """Clear the character but keep souls."""
+    """Mark the character as dead."""
     db = get_db()
     db.execute(
-        "UPDATE players SET name = NULL, avatar_id = NULL, traits = '[]', status = 'dead' "
-        "WHERE user_id = ?",
+        "UPDATE players SET status = 'dead' WHERE user_id = ? AND status IN ('outside', 'inside')",
         (user_id,),
     )
     db.commit()
