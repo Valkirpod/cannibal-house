@@ -71,6 +71,7 @@ class House(commands.Cog):
             "UPDATE house SET food = food - ?, days_survived = days_survived + 1 WHERE id = 1",
             (eaten,),
         )
+        conn.execute("UPDATE players SET actions_left = ?", (db.DAILY_ACTIONS,))
         conn.commit()
 
         if survivors == 0:

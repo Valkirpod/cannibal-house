@@ -18,6 +18,7 @@ class HouseGame(commands.Bot):
         await self.load_extension("cogs.say")
         await self.load_extension("cogs.characters")
         await self.load_extension("cogs.house")
+        await self.load_extension("cogs.actions")
         self.tree.copy_global_to(guild=GUILD)
         synced = await self.tree.sync(guild=GUILD)
         print("Synced:", [c.name for c in synced])

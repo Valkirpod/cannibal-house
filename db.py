@@ -3,6 +3,7 @@ import sqlite3
 
 DB_PATH = os.environ.get("DB_PATH", "house.db")
 START_SANITY = 10
+DAILY_ACTIONS = 2
 
 _conn: sqlite3.Connection | None = None
 
@@ -20,17 +21,17 @@ def get_db() -> sqlite3.Connection:
 
 
 def init_db(conn: sqlite3.Connection) -> None:
-    conn.executescript("""
+    conn.executescript(f"""
         CREATE TABLE IF NOT EXISTS players (
             user_id   INTEGER PRIMARY KEY,
             souls     INTEGER NOT NULL DEFAULT 0,
             name      TEXT,
             avatar_id TEXT,
-            sanity    INTEGER NOT NULL DEFAULT 10,
+            sanity    INTEGER NOT NULL DEFAULT {START_SANITY},
             traits    TEXT NOT NULL DEFAULT '[]',
             status    TEXT NOT NULL DEFAULT 'none'
                       CHECK (status IN ('none', 'outside', 'inside', 'dead')),
-            actions_left INTEGER NOT NULL DEFAULT 0
+            actions_left INTEGER NOT NULL DEFAULT {DAILY_ACTIONS}
         );
         
         CREATE TABLE IF NOT EXISTS house (
@@ -63,10 +64,11 @@ def save_character(user_id: int, name: str, avatar_id: str) -> None:
             name = excluded.name,
             avatar_id = excluded.avatar_id,
             sanity = excluded.sanity,
+            actions_left = excluded.actions_left,
             traits = '[]',
             status = 'outside'
         """,
-        (user_id, name, avatar_id, START_SANITY),
+        (user_id, name, avatar_id, START_SANITY, DAILY_ACTIONS),
     )
     db.commit()
 
