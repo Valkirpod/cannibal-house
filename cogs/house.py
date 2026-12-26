@@ -120,3 +120,23 @@ async def setup(bot: commands.Bot):
             msg = "Roll call posted." if ok else "Set HOUSE_CHANNEL_ID in .env first."
             await interaction.response.send_message(msg, ephemeral=True)
         bot.tree.add_command(tick, override=True)
+
+        @app_commands.command(name="kill", description="[debug] Kill a character")
+        @app_commands.describe(member="Who to kill (default: you)")
+        @app_commands.default_permissions(administrator=True)
+        async def kill(interaction: discord.Interaction, member: discord.Member | None = None):
+            target = member or interaction.user
+            player = db.get_player(target.id)
+            if not player or not player["name"]:
+                await interaction.response.send_message("No living character there.", ephemeral=True)
+                return
+
+            name = player["name"]
+            db.kill_character(target.id)
+
+            channel = cog.house_channel()
+            if channel:
+                await channel.send(f"**{name}** is dead.")
+            await interaction.response.send_message(f"Killed {name}.", ephemeral=True)
+
+        bot.tree.add_command(kill, override=True)
